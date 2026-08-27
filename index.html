@@ -2917,7 +2917,7 @@ function showThirdShardComplete(){
  show(complete);document.getElementById('continueLevel4').onclick=startLevel4;document.getElementById('backMenu3').onclick=()=>showMainMenu();
 }
 
-function showToast(t){toast.textContent=t;toast.style.opacity=1;setTimeout(()=>toast.style.opacity=0,2200)}
+function showToast(t){toast.textContent=t;toast.style.top=(scene==='level5'?'132px':'72px');toast.style.opacity=1;setTimeout(()=>toast.style.opacity=0,2200)}
 function updateLife(){lifeEl.textContent='♥'.repeat(player.hp)+'♡'.repeat(3-player.hp)}
 function rect(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
 
