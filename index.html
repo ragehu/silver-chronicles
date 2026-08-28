@@ -45,6 +45,18 @@ canvas{display:block;width:min(100vw,calc((100vh - 52px)*16/9));height:auto;aspe
  .storyPortrait{height:150px}
  #hud{height:auto;min-height:52px;flex-wrap:wrap;padding:7px 10px;gap:8px;font-size:13px}
  #hud .life{font-size:16px}
+ /* Mobile only: SFX/MUSIC live directly in the top HUD row. */
+ .musicToggle{
+   position:static!important;
+   right:auto!important;
+   top:auto!important;
+   bottom:auto!important;
+   margin:0;
+   padding:7px 10px;
+   font-size:11px;
+ }
+ #hud{align-items:center}
+ #sfxToggle,#musicToggle{order:6;display:inline-block}
 }
 
 #levelSelect{
@@ -843,6 +855,12 @@ canvas{display:block;width:min(100vw,calc((100vh - 52px)*16/9));height:auto;aspe
 }
 .boss5DeathCard p{color:#aaa39b;margin-bottom:18px}
 
+
+@media(min-width:761px){
+ #sfxToggle,#musicToggle{position:fixed!important;bottom:18px!important;top:auto!important;z-index:130}
+ #musicToggle{right:22px!important}
+ #sfxToggle{right:122px!important}
+}
 </style>
 </head>
 <body>
@@ -854,9 +872,11 @@ canvas{display:block;width:min(100vw,calc((100vh - 52px)*16/9));height:auto;aspe
     <div class="hudTimer" id="hudTimer">00:00.0</div>
     <button id="pauseBtn" class="pauseBtn">PAUSE</button>
     <button id="hudMenu" class="hudMenuBtn">MAIN MENU</button>
+    <button id="sfxToggle" class="musicToggle">SFX ON</button>
+    <button id="musicToggle" class="musicToggle">MUSIC ON</button>
   </div>
-  <div id="gameShell"><button id="musicToggle" class="musicToggle">MUSIC ON</button>
-<button id="sfxToggle" class="musicToggle" style="right:122px">SFX ON</button>
+  <div id="gameShell">
+
 
 
 <div id="musicPuzzle">
@@ -1250,7 +1270,8 @@ const world={
  ],
  debris:[],
  debrisTimer:.45,
-  boss:{x:13220,y:445,w:110,h:180,hp:30,maxHp:30,dir:-1,alive:true,attackTimer:0,hurtFlash:0,lockToast:0,aggro:false},
+  boss:{x:13220,y:445,w:110,h:180,hp:30,maxHp:30,dir:-1,alive:true,attackTimer:0,hurtFlash:0,lockToast:0,aggro:false,shootTimer:.65},
+ guardianBolts:[],
  shard:{x:13480,y:535,collected:false}
 };
 
@@ -2543,7 +2564,7 @@ function drawLevel5(){
 function startLevel(){
  beginLevelTimer(1);
  hide(story);hide(menu);hide(complete);hud.style.display='flex';touch.classList.add('playing');
- scene='level';playMusic('level1');completed=false;ambientTime=0;dustPuffs.length=0;groundCrowSpots.forEach(c=>{c.fled=false;c.t=0});world.shard.collected=false;world.potion.collected=false;world.boss.hp=world.boss.maxHp;world.boss.alive=true;world.boss.aggro=false;world.boss.x=13220;world.boss.attackTimer=0;world.boss.hurtFlash=0;world.boss.lockToast=0;world.boss.state='chase';world.boss.stateTimer=0;world.boss.vx=0;world.boss.hitLatch=false;world.debris=[];world.debrisTimer=.45;world.enemies.forEach((e,i)=>{e.hp=i<3?2:(i<6?3:4);e.deathPlayed=false});player.hp=3;player.x=90;player.y=500;player.vx=player.vy=0;camX=0;checkpoint=90;
+ scene='level';playMusic('level1');completed=false;ambientTime=0;dustPuffs.length=0;groundCrowSpots.forEach(c=>{c.fled=false;c.t=0});world.shard.collected=false;world.potion.collected=false;world.boss.hp=world.boss.maxHp;world.boss.alive=true;world.boss.aggro=false;world.boss.x=13220;world.boss.attackTimer=0;world.boss.hurtFlash=0;world.boss.lockToast=0;world.boss.shootTimer=.65;world.guardianBolts.length=0;world.boss.state='chase';world.boss.stateTimer=0;world.boss.vx=0;world.boss.hitLatch=false;world.debris=[];world.debrisTimer=.45;world.enemies.forEach((e,i)=>{e.hp=i<3?2:(i<6?3:4);e.deathPlayed=false});player.hp=3;player.x=90;player.y=500;player.vx=player.vy=0;camX=0;checkpoint=90;
  world.enemies.forEach((e,i)=>e.hp=i<3?2:3);updateLife();
  chapterEl.textContent='I. The Forgotten Ruins';
  showToast('The Forgotten Ruins • Seraphim Shard I');setTimeout(()=>saveCurrentGame(false),80);
@@ -3069,6 +3090,32 @@ function update(dt){
    const dist=pc-bc;
    b.dir=dist<0?-1:1;
 
+   // Crossbow pressure: roughly one horizontal bolt per second.
+   // The shot is deliberately around torso height, so Eric can jump over it
+   // or get behind the Guardian while closing for sword hits.
+   b.shootTimer=(b.shootTimer||0)-dt;
+   if(b.shootTimer<=0){
+     const dir=b.dir<0?-1:1;
+     const muzzleX=dir<0?b.x-8:b.x+b.w+8;
+     const muzzleY=b.y+82;
+     world.guardianBolts.push({x:muzzleX,y:muzzleY,vx:dir*470,life:2.25});
+     b.shootTimer=.92+Math.random()*.20;
+     SFX.axe();
+   }
+
+   for(let i=world.guardianBolts.length-1;i>=0;i--){
+     const q=world.guardianBolts[i];
+     q.x+=q.vx*dt;q.life-=dt;
+     const qb={x:q.x-14,y:q.y-4,w:28,h:8};
+     if(rect(player,qb)&&hurtTimer<=0){
+       world.guardianBolts.splice(i,1);
+       damagePlayer(1,b.x+b.w/2,false);
+       showToast('Guardian bolt • –1 heart');
+       continue;
+     }
+     if(q.life<=0||q.x<arenaMin-250||q.x>arenaMax+250)world.guardianBolts.splice(i,1);
+   }
+
    // Simple, reliable combat loop:
    // CHASE -> WINDUP -> STRIKE -> RECOVER -> CHASE
    if(b.state==='chase'){
@@ -3135,6 +3182,7 @@ function update(dt){
        if(b.hp<=0){
          b.hp=0;
          b.alive=false;
+         world.guardianBolts.length=0;
          SFX.enemyDeath();
          showToast('Boss defeated • Seraphim is unsealed');
        }
@@ -4020,6 +4068,31 @@ function drawBoss(){
  if(b.hurtFlash>0&&Math.floor(performance.now()/70)%2===0)ctx.globalAlpha=.45;
  if(guardianImg.complete)ctx.drawImage(guardianImg,-b.w/2,0,b.w,b.h);
  else{ctx.fillStyle='#5f5550';ctx.fillRect(-b.w/2,0,b.w,b.h);}
+
+ // Guardian crossbow — built into the character pose and always aimed horizontally at Eric.
+ // Local sprite faces left; the parent transform mirrors the whole weapon when Eric is on the right.
+ ctx.save();
+ ctx.translate(-24,80);
+ ctx.lineCap='round';ctx.lineJoin='round';
+ // wooden stock
+ ctx.strokeStyle='#5b3820';ctx.lineWidth=8;
+ ctx.beginPath();ctx.moveTo(18,0);ctx.lineTo(-58,0);ctx.stroke();
+ ctx.strokeStyle='#9b7040';ctx.lineWidth=3;
+ ctx.beginPath();ctx.moveTo(14,-2);ctx.lineTo(-55,-2);ctx.stroke();
+ // iron bow
+ ctx.strokeStyle='#7d858c';ctx.lineWidth=5;
+ ctx.beginPath();ctx.moveTo(-42,-31);ctx.quadraticCurveTo(-64,0,-42,31);ctx.stroke();
+ // bow string
+ ctx.strokeStyle='rgba(215,220,218,.82)';ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.moveTo(-42,-31);ctx.lineTo(-57,0);ctx.lineTo(-42,31);ctx.stroke();
+ // loaded bolt
+ ctx.strokeStyle='#c8c1a2';ctx.lineWidth=2.5;
+ ctx.beginPath();ctx.moveTo(2,0);ctx.lineTo(-76,0);ctx.stroke();
+ ctx.fillStyle='#b9c2c7';ctx.beginPath();ctx.moveTo(-80,0);ctx.lineTo(-69,-5);ctx.lineTo(-69,5);ctx.closePath();ctx.fill();
+ // trigger / grip
+ ctx.strokeStyle='#34383c';ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(-5,3);ctx.lineTo(2,18);ctx.stroke();
+ ctx.restore();
  if(b.state==='windup'){
    ctx.fillStyle='rgba(190,40,35,.34)';
    ctx.beginPath();ctx.arc(0,78,70,0,Math.PI*2);ctx.fill();
@@ -4211,10 +4284,34 @@ function drawLevel(){
  drawGroundCrows();drawAmbientDust();
  drawPlatforms();drawHazards();
  world.enemies.forEach(e=>{if(e.hp>0)drawEnemy(e)});
- drawLevel1Obstacles();drawBoss();drawPotion();drawShard();drawEric();
+ drawLevel1Obstacles();drawBoss();
+ // Guardian crossbow bolts.
+ for(const q of world.guardianBolts){
+   ctx.save();ctx.translate(q.x,q.y);
+   if(q.vx>0)ctx.scale(-1,1);
+   ctx.strokeStyle='#d4cfb1';ctx.lineWidth=3;ctx.lineCap='round';
+   ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(-16,0);ctx.stroke();
+   ctx.fillStyle='#b7c0c5';ctx.beginPath();ctx.moveTo(-22,0);ctx.lineTo(-12,-5);ctx.lineTo(-12,5);ctx.closePath();ctx.fill();
+   ctx.strokeStyle='#7b4e2b';ctx.lineWidth=2;
+   ctx.beginPath();ctx.moveTo(11,0);ctx.lineTo(18,-5);ctx.moveTo(11,0);ctx.lineTo(18,5);ctx.stroke();
+   ctx.restore();
+ }
+ drawPotion();drawShard();drawEric();
  ctx.restore();
  // vignette
  const vg=ctx.createRadialGradient(640,350,250,640,350,760);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.35)');ctx.fillStyle=vg;ctx.fillRect(0,0,1280,720);
+
+ // Mini-boss HUD for the Level 1 Guardian.
+ if(world.boss.aggro&&world.boss.alive){
+   const bw=430,bh=16,bx=(1280-bw)/2,by=55;
+   ctx.fillStyle='rgba(5,8,12,.86)';ctx.fillRect(bx-12,by-25,bw+24,50);
+   ctx.strokeStyle='rgba(216,189,119,.52)';ctx.strokeRect(bx-12,by-25,bw+24,50);
+   ctx.fillStyle='rgba(0,0,0,.82)';ctx.fillRect(bx,by,bw,bh);
+   ctx.fillStyle='#8f2925';ctx.fillRect(bx+2,by+2,(bw-4)*(world.boss.hp/world.boss.maxHp),bh-4);
+   ctx.strokeStyle='rgba(255,255,255,.35)';ctx.strokeRect(bx,by,bw,bh);
+   ctx.fillStyle='#f3ead4';ctx.font='700 14px Georgia';ctx.textAlign='center';
+   ctx.fillText('THE GUARDIAN',640,by-8);
+ }
  drawForegroundLeaves();
 }
 
@@ -4544,9 +4641,158 @@ function drawAxe2(t,i){
 }
 function drawCrusher2(c){
  const wave=(Math.sin(level2Time*2.35+c.phase)+1)/2,ext=90+wave*438;
- ctx.fillStyle='#24272b';ctx.fillRect(c.x,0,76,ext);
- ctx.strokeStyle='#555a60';ctx.lineWidth=3;ctx.strokeRect(c.x,0,76,ext);
- ctx.fillStyle='#6a6d70';ctx.beginPath();ctx.moveTo(c.x-16,ext);ctx.lineTo(c.x+92,ext);ctx.lineTo(c.x+74,ext+26);ctx.lineTo(c.x+2,ext+26);ctx.closePath();ctx.fill();
+ const x=c.x,w=76;
+ const idx=world2.crushers.indexOf(c);
+
+ const palettes=[
+   {body:'#52633f',dark:'#2f3b26',light:'#788761',belly:'#9a8d67',eye:'#d6d45c'},
+   {body:'#6a4c31',dark:'#3d2b1d',light:'#8d6744',belly:'#aa8d68',eye:'#d7b44a'},
+   {body:'#4d5a36',dark:'#2a321f',light:'#6f7c4e',belly:'#8f8761',eye:'#c9d858'},
+   {body:'#70553c',dark:'#3a2d22',light:'#917153',belly:'#b09a77',eye:'#e0c45b'},
+   {body:'#3f563b',dark:'#253425',light:'#60765a',belly:'#8e916f',eye:'#c9dc63'}
+ ];
+ const p=palettes[idx%palettes.length];
+
+ ctx.save();
+
+ // ceiling breach: the snake emerges from a dark irregular hole in the masonry.
+ const sx=x+w/2;
+ const holeY=48;
+ ctx.lineCap='round';ctx.lineJoin='round';
+
+ // deep shadow
+ ctx.fillStyle='rgba(0,0,0,.88)';
+ ctx.beginPath();
+ ctx.moveTo(sx-31,holeY-10);
+ ctx.lineTo(sx-22,holeY-22);
+ ctx.lineTo(sx-7,holeY-18);
+ ctx.lineTo(sx+5,holeY-25);
+ ctx.lineTo(sx+24,holeY-19);
+ ctx.lineTo(sx+33,holeY-7);
+ ctx.lineTo(sx+27,holeY+9);
+ ctx.lineTo(sx+10,holeY+14);
+ ctx.lineTo(sx-6,holeY+11);
+ ctx.lineTo(sx-23,holeY+15);
+ ctx.lineTo(sx-31,holeY-10);
+ ctx.closePath();ctx.fill();
+
+ // broken stone rim
+ ctx.strokeStyle='rgba(88,85,78,.72)';
+ ctx.lineWidth=7;
+ ctx.beginPath();
+ ctx.moveTo(sx-33,holeY-12);
+ ctx.quadraticCurveTo(sx-17,holeY-27,sx+1,holeY-22);
+ ctx.quadraticCurveTo(sx+25,holeY-29,sx+37,holeY-9);
+ ctx.stroke();
+ ctx.strokeStyle='rgba(34,32,29,.9)';
+ ctx.lineWidth=3;
+ ctx.beginPath();
+ ctx.moveTo(sx-28,holeY+7);ctx.lineTo(sx-20,holeY+16);
+ ctx.moveTo(sx+23,holeY+8);ctx.lineTo(sx+13,holeY+18);
+ ctx.stroke();
+
+ // hanging body — emerges directly from the broken wall opening.
+ // No colored base, ring or coil around the hole.
+ const bodyTop=holeY+2;
+ const bodyBottom=Math.max(bodyTop+15,ext-12);
+ ctx.strokeStyle='rgba(0,0,0,.45)';
+ ctx.lineWidth=35;
+ ctx.beginPath();
+ ctx.moveTo(sx,bodyTop);
+ ctx.bezierCurveTo(sx+18,bodyTop+90,sx-18,bodyBottom-95,sx,bodyBottom);
+ ctx.stroke();
+
+ ctx.strokeStyle=p.dark;
+ ctx.lineWidth=29;
+ ctx.beginPath();
+ ctx.moveTo(sx,bodyTop);
+ ctx.bezierCurveTo(sx+18,bodyTop+90,sx-18,bodyBottom-95,sx,bodyBottom);
+ ctx.stroke();
+
+ ctx.strokeStyle=p.body;
+ ctx.lineWidth=21;
+ ctx.beginPath();
+ ctx.moveTo(sx,bodyTop);
+ ctx.bezierCurveTo(sx+18,bodyTop+90,sx-18,bodyBottom-95,sx,bodyBottom);
+ ctx.stroke();
+
+ // scale highlights
+ ctx.strokeStyle=p.light;
+ ctx.lineWidth=2;
+ for(let yy=bodyTop+18;yy<bodyBottom-18;yy+=28){
+   const sway=Math.sin((yy-bodyTop)*.035+idx)*6;
+   ctx.beginPath();
+   ctx.moveTo(sx-9+sway,yy);
+   ctx.quadraticCurveTo(sx+sway,yy+7,sx+9+sway,yy);
+   ctx.stroke();
+ }
+
+ // belly strip
+ ctx.strokeStyle='rgba(210,196,148,.35)';
+ ctx.lineWidth=5;
+ ctx.beginPath();
+ ctx.moveTo(sx+1,bodyTop+8);
+ ctx.bezierCurveTo(sx+10,bodyTop+90,sx-8,bodyBottom-90,sx+1,bodyBottom-6);
+ ctx.stroke();
+
+ // crusher snake head
+ const hy=ext+5;
+ ctx.translate(sx,hy);
+
+ // neck shadow
+ ctx.fillStyle='rgba(0,0,0,.38)';
+ ctx.beginPath();ctx.ellipse(0,5,42,27,0,0,Math.PI*2);ctx.fill();
+
+ // head
+ ctx.fillStyle=p.dark;
+ ctx.beginPath();
+ ctx.moveTo(-39,-8);
+ ctx.quadraticCurveTo(-24,-29,0,-26);
+ ctx.quadraticCurveTo(26,-28,42,-6);
+ ctx.quadraticCurveTo(36,21,0,25);
+ ctx.quadraticCurveTo(-35,22,-39,-8);
+ ctx.closePath();ctx.fill();
+
+ ctx.fillStyle=p.body;
+ ctx.beginPath();
+ ctx.moveTo(-33,-8);
+ ctx.quadraticCurveTo(-20,-23,0,-21);
+ ctx.quadraticCurveTo(22,-23,35,-6);
+ ctx.quadraticCurveTo(30,15,0,19);
+ ctx.quadraticCurveTo(-28,16,-33,-8);
+ ctx.closePath();ctx.fill();
+
+ // brow ridges
+ ctx.strokeStyle=p.light;ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(-26,-10);ctx.quadraticCurveTo(-15,-17,-7,-11);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(7,-11);ctx.quadraticCurveTo(16,-17,26,-10);ctx.stroke();
+
+ // eyes
+ ctx.fillStyle=p.eye;
+ ctx.beginPath();ctx.ellipse(-15,-7,4.8,3.2,-.25,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();ctx.ellipse(15,-7,4.8,3.2,.25,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#111';
+ ctx.fillRect(-16.5,-10,2,-6);ctx.fillRect(14.5,-10,2,-6);
+
+ // snout and nostrils
+ ctx.fillStyle=p.belly;
+ ctx.beginPath();ctx.ellipse(0,7,16,9,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#241d18';
+ ctx.beginPath();ctx.arc(-6,5,2,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();ctx.arc(6,5,2,0,Math.PI*2);ctx.fill();
+
+ // fangs / crushing teeth
+ ctx.fillStyle='#ddd8c7';
+ ctx.beginPath();ctx.moveTo(-21,15);ctx.lineTo(-13,31);ctx.lineTo(-7,16);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(7,16);ctx.lineTo(13,31);ctx.lineTo(21,15);ctx.closePath();ctx.fill();
+
+ // tongue flick adds a tiny living touch
+ if(Math.sin(level2Time*5.2+c.phase)>0.78){
+   ctx.strokeStyle='#9d3742';ctx.lineWidth=2;
+   ctx.beginPath();ctx.moveTo(0,17);ctx.lineTo(0,34);ctx.moveTo(0,34);ctx.lineTo(-5,40);ctx.moveTo(0,34);ctx.lineTo(5,40);ctx.stroke();
+ }
+
+ ctx.restore();
 }
 function drawGuard2(g){
  if(!g.alive)return;
