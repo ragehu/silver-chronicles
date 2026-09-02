@@ -3091,8 +3091,9 @@ function submitBearNote3(n,buttons){
      played.push(bear3TapTimes[j]-bear3TapTimes[0]);
    }
 
-   // Fair tolerance: each note may land ~250 ms away from the target timing.
-   const tolerance=250;
+   // Pit Monster balance patch: wider timing window for the six-note finale.
+   // Further eased by ~15% from the previous patch.
+   const tolerance=390;
    const timingOK=played.every((t,j)=>Math.abs(t-bear3TargetTimes[j])<=tolerance);
 
    if(timingOK){
