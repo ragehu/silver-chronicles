@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
-<title>FINAL v4 • Ezüst Krónikák – The Shards of Seraphim</title>
+<title>FINAL v7 • Ezüst Krónikák – The Shards of Seraphim</title>
 <style>
 :root{--gold:#d8bd77;--panel:#0d1118e8;--line:#8794a6}
 *{box-sizing:border-box}
@@ -238,7 +238,7 @@ canvas{display:block;width:min(100vw,calc((100vh - 52px)*16/9));height:auto;aspe
   width:min(760px,86vw);
   min-height:455px;
   margin-right:min(28vw,390px);
-  padding:42px 210px 36px 42px;
+  padding:38px 210px 34px 42px;
   border:1px solid rgba(205,180,112,.48);
   border-left:3px solid rgba(221,193,121,.88);
   border-radius:2px 22px 22px 2px;
@@ -305,8 +305,8 @@ canvas{display:block;width:min(100vw,calc((100vh - 52px)*16/9));height:auto;aspe
 #menu .medievalButtons{
   display:flex;
   flex-direction:column;
-  gap:9px;
-  width:245px;
+  gap:8px;
+  width:255px;
 }
 #menu .medievalBtn{
   position:relative;
@@ -578,6 +578,92 @@ canvas{display:block;width:min(100vw,calc((100vh - 52px)*16/9));height:auto;aspe
   #menu .medievalMenu{margin:0}
 }
 
+
+
+/* v0.86 — Controls screen */
+#controlsScreen{
+  position:fixed;inset:0;z-index:265;display:none;
+  align-items:center;justify-content:center;
+  background:rgba(0,0,0,.88);
+  backdrop-filter:blur(3px);
+}
+#controlsScreen.show{display:flex}
+.controlsCard{
+  width:min(660px,90vw);
+  max-height:88vh;
+  overflow:auto;
+  padding:34px 34px 30px;
+  border:1px solid rgba(211,174,91,.55);
+  border-radius:18px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(190,117,34,.10),transparent 42%),
+    linear-gradient(180deg,rgba(15,15,16,.98),rgba(3,4,6,.99));
+  box-shadow:0 28px 90px rgba(0,0,0,.75),inset 0 0 35px rgba(235,151,53,.035);
+  text-align:center;
+}
+.controlsCard h2{
+  margin:7px 0 5px;
+  font:500 38px "Old English Text MT","Palatino Linotype",Georgia,serif;
+  color:#f2ede4;
+}
+.controlsCard .controlsSub{
+  color:#b8b1a3;
+  font:14px "Palatino Linotype",Georgia,serif;
+  margin-bottom:24px;
+}
+.controlsGrid{
+  width:min(470px,100%);
+  margin:0 auto 26px;
+  display:grid;
+  grid-template-columns:112px 1fr;
+  gap:14px 22px;
+  align-items:center;
+  text-align:left;
+}
+.controlKey{
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid #f29a35;
+  border-radius:12px;
+  background:linear-gradient(180deg,#2b1808,#120b05);
+  box-shadow:
+    inset 0 0 0 2px rgba(255,189,91,.12),
+    inset 0 -7px 15px rgba(0,0,0,.45),
+    0 6px 18px rgba(0,0,0,.42),
+    0 0 18px rgba(242,154,53,.10);
+  color:#ff9e32;
+  font:900 42px system-ui,-apple-system,Segoe UI,sans-serif;
+  text-shadow:0 0 12px rgba(255,137,25,.20);
+}
+.controlKey.spaceKey{
+  height:58px;
+  font-size:17px;
+  letter-spacing:.10em;
+}
+.controlLabel strong{
+  display:block;
+  color:#f1dfbf;
+  font:700 20px "Palatino Linotype",Georgia,serif;
+  letter-spacing:.08em;
+}
+.controlLabel span{
+  display:block;
+  margin-top:3px;
+  color:#9c9c98;
+  font-size:12px;
+}
+#closeControls{min-width:160px}
+
+@media(max-width:650px){
+  .controlsCard{padding:25px 20px 22px}
+  .controlsCard h2{font-size:32px}
+  .controlsGrid{grid-template-columns:92px 1fr;gap:11px 16px}
+  .controlKey{height:58px;font-size:34px}
+  .controlKey.spaceKey{height:50px;font-size:14px}
+  .controlLabel strong{font-size:17px}
+}
 
 /* v0.83 — save/load, pause, timer, high scores */
 .hudTimer{
@@ -1079,6 +1165,7 @@ canvas{display:block;width:min(100vw,calc((100vh - 52px)*16/9));height:auto;aspe
         <button class="btn medievalBtn" id="continueGame"><span>CONTINUE</span></button>
         <button class="btn medievalBtn" id="selectLevel"><span>SELECT LEVEL</span></button>
         <button class="btn medievalBtn" id="viewScores"><span>HIGH SCORES</span></button>
+        <button class="btn medievalBtn" id="viewControls"><span>CONTROLS</span></button>
       </div>
 
       <div class="menuMission">
@@ -1189,6 +1276,31 @@ canvas{display:block;width:min(100vw,calc((100vh - 52px)*16/9));height:auto;aspe
   </div>
 </div>
 
+
+<div id="controlsScreen">
+  <div class="controlsCard">
+    <div class="kicker">HOW TO PLAY</div>
+    <h2>Controls</h2>
+    <div class="controlsSub">Keyboard controls for Sir Eric</div>
+
+    <div class="controlsGrid">
+      <div class="controlKey">↑</div>
+      <div class="controlLabel"><strong>JUMP</strong><span>Up Arrow</span></div>
+
+      <div class="controlKey">←</div>
+      <div class="controlLabel"><strong>LEFT</strong><span>Left Arrow</span></div>
+
+      <div class="controlKey">→</div>
+      <div class="controlLabel"><strong>RIGHT</strong><span>Right Arrow</span></div>
+
+      <div class="controlKey spaceKey">SPACE</div>
+      <div class="controlLabel"><strong>ACTION</strong><span>Interact / use</span></div>
+    </div>
+
+    <button class="btn" id="closeControls">BACK</button>
+  </div>
+</div>
+
 <div id="pauseMenu">
   <div class="systemCard">
     <div class="kicker">GAME PAUSED</div>
@@ -1291,6 +1403,7 @@ const menu=document.getElementById('menu'),story=document.getElementById('story'
 const hudTimer=document.getElementById('hudTimer'),pauseBtn=document.getElementById('pauseBtn');
 const pauseMenu=document.getElementById('pauseMenu'),pauseInfo=document.getElementById('pauseInfo'),saveStamp=document.getElementById('saveStamp');
 const highScores=document.getElementById('highScores');
+const controlsScreen=document.getElementById('controlsScreen');
 const forgePanel=document.getElementById('forgePanel'),forgeTitle=document.getElementById('forgeTitle'),forgePrompt=document.getElementById('forgePrompt'),forgeBody=document.getElementById('forgeBody'),forgeQuality=document.getElementById('forgeQuality');
 const forgeWorldHint=document.getElementById('forgeWorldHint');
 const finalBattleIntro=document.getElementById('finalBattleIntro'),finalBattleBlade=document.getElementById('finalBattleBlade');
@@ -1771,6 +1884,8 @@ document.getElementById('newGame').onclick=()=>startLevel();
 document.getElementById('continueGame').onclick=()=>loadSavedGame();
 document.getElementById('viewScores').onclick=()=>{refreshHighScores();highScores.classList.add('show')};
 document.getElementById('closeScores').onclick=()=>highScores.classList.remove('show');
+document.getElementById('viewControls').onclick=()=>controlsScreen.classList.add('show');
+document.getElementById('closeControls').onclick=()=>controlsScreen.classList.remove('show');
 document.getElementById('finalBattleBack').onclick=closeFinalBattleIntro;
 document.getElementById('finalBattlePlaceholder').onclick=startLevel5;
 document.getElementById('restartBoss5').onclick=restartBoss5;
@@ -1917,7 +2032,7 @@ function applyPlayerSave(p){
 function loadSavedGame(){
  let data=null;try{data=JSON.parse(localStorage.getItem(SAVE_KEY)||'null')}catch(_){}
  if(!data){showToast('No saved game');refreshContinueButton();return false}
- gamePaused=false;pauseMenu.classList.remove('show');highScores.classList.remove('show');codePuzzle.classList.remove('show');musicPuzzle.classList.remove('show');forestPuzzle.classList.remove('show');forgePanel.classList.remove('show');boss5Hud.classList.remove('show');boss5Hint.classList.remove('show');
+ gamePaused=false;pauseMenu.classList.remove('show');highScores.classList.remove('show');controlsScreen.classList.remove('show');codePuzzle.classList.remove('show');musicPuzzle.classList.remove('show');forestPuzzle.classList.remove('show');forgePanel.classList.remove('show');boss5Hud.classList.remove('show');boss5Hint.classList.remove('show');
  musicPuzzleActive=false;forestPuzzleActive=false;
  if(data.scene==='level'){
    startLevel();const d=data.level1||{};checkpoint=d.checkpoint??90;completed=!!d.completed;world.shard.collected=!!d.shard;world.potion.collected=!!d.potion;if(d.boss)Object.assign(world.boss,d.boss);if(Array.isArray(d.enemies))d.enemies.forEach((v,i)=>{if(world.enemies[i])Object.assign(world.enemies[i],v)});
