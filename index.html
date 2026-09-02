@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
-<title>FINAL v7 • Ezüst Krónikák – The Shards of Seraphim</title>
+<title>FINAL v9 • Ezüst Krónikák – The Shards of Seraphim</title>
 <style>
 :root{--gold:#d8bd77;--panel:#0d1118e8;--line:#8794a6}
 *{box-sizing:border-box}
@@ -34,7 +34,56 @@ canvas{display:block;width:min(100vw,calc((100vh - 52px)*16/9));height:auto;aspe
 #touch{position:fixed;z-index:30;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));display:none;justify-content:space-between;padding:0 18px;pointer-events:none}
 .touchGroup{display:flex;gap:10px}
 .tbtn{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:#090d12bd;border:1px solid #dfe7ef77;font-size:27px;font-weight:900;pointer-events:auto;user-select:none;backdrop-filter:blur(5px);box-shadow:0 5px 18px #0008}
-#toast{position:fixed;z-index:35;top:72px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:9px;background:#080c12dd;border:1px solid #79879a;color:#fff;opacity:0;transition:.25s;pointer-events:none;font-weight:700}
+#toast{
+ position:fixed;z-index:35;top:72px;left:50%;
+ transform:translateX(-50%) translateY(-7px) scale(.98);
+ min-width:230px;max-width:min(560px,82vw);
+ padding:12px 34px 13px;
+ border-radius:4px 4px 7px 7px;
+ border:1px solid #8b4b18;
+ color:#3a1d0a;
+ text-align:center;
+ font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;
+ font-size:17px;
+ font-weight:700;
+ letter-spacing:.035em;
+ line-height:1.15;
+ text-shadow:0 1px 0 rgba(255,226,157,.35);
+ background:
+   linear-gradient(90deg,
+     rgba(104,48,13,.95) 0 5px,
+     rgba(218,133,46,.98) 5px 12px,
+     rgba(244,174,78,.98) 12px 50%,
+     rgba(218,133,46,.98) calc(100% - 12px),
+     rgba(104,48,13,.95) calc(100% - 5px));
+ box-shadow:
+   0 7px 18px rgba(0,0,0,.48),
+   inset 0 1px 0 rgba(255,232,171,.46),
+   inset 0 -2px 0 rgba(105,46,12,.28);
+ opacity:0;
+ transition:opacity .26s ease,transform .26s ease;
+ pointer-events:none;
+}
+#toast::before,#toast::after{
+ content:"";
+ position:absolute;top:5px;bottom:5px;width:18px;
+ border:1px solid rgba(93,42,12,.75);
+ background:linear-gradient(180deg,#f0a44e,#b95f20);
+ box-shadow:inset 0 0 0 2px rgba(255,213,137,.20);
+}
+#toast::before{left:-12px;border-radius:10px 3px 3px 10px;transform:skewY(-7deg)}
+#toast::after{right:-12px;border-radius:3px 10px 10px 3px;transform:skewY(7deg)}
+#toast.toastVisible{
+ transform:translateX(-50%) translateY(0) scale(1);
+}
+@media(max-width:650px){
+ #toast{
+   min-width:190px;max-width:78vw;
+   padding:10px 26px 11px;
+   font-size:15px;
+ }
+ #toast::before,#toast::after{width:15px}
+}
 @media(pointer:coarse){#touch.playing{display:flex}}
 @media(max-width:760px){
  .menuBox{margin:0;width:92vw;padding:22px;background:#080c12bd;border-left:2px solid #d8bd77aa}
@@ -1295,6 +1344,9 @@ canvas{display:block;width:min(100vw,calc((100vh - 52px)*16/9));height:auto;aspe
 
       <div class="controlKey spaceKey">SPACE</div>
       <div class="controlLabel"><strong>ACTION</strong><span>Interact / use</span></div>
+
+      <div class="controlKey spaceKey">MOUSE</div>
+      <div class="controlLabel"><strong>LEVEL 3 PUZZLES</strong><span>Use the mouse or tap the screen for the music and memory trials.</span></div>
     </div>
 
     <button class="btn" id="closeControls">BACK</button>
@@ -3268,7 +3320,23 @@ function showThirdShardComplete(){
  show(complete);document.getElementById('continueLevel4').onclick=startLevel4;document.getElementById('backMenu3').onclick=()=>showMainMenu();
 }
 
-function showToast(t){toast.textContent=t;toast.style.top=(scene==='level5'?'132px':'72px');toast.style.opacity=1;setTimeout(()=>toast.style.opacity=0,2200)}
+let toastTimer=null;
+function showToast(t){
+ toast.textContent=t;
+ toast.style.top=(scene==='level5'?'132px':'72px');
+ if(toastTimer)clearTimeout(toastTimer);
+ toast.classList.remove('toastVisible');
+ toast.style.opacity=0;
+ // Restart the small parchment entrance animation even for rapid consecutive messages.
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   toast.style.opacity=1;
+   toast.classList.add('toastVisible');
+ }));
+ toastTimer=setTimeout(()=>{
+   toast.style.opacity=0;
+   toast.classList.remove('toastVisible');
+ },2200);
+}
 function updateLife(){lifeEl.textContent='♥'.repeat(player.hp)+'♡'.repeat(3-player.hp)}
 function rect(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
 
