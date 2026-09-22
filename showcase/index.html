@@ -1,23 +1,23 @@
 <!doctype html>
-<html lang="hu">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b101b">
-  <meta name="description" content="Az Ezüst krónikák öt fejezetének és Merania hőseinek interaktív galériája.">
+  <meta name="description" content="An interactive journey through the five chapters, heroes and world of Silver Chronicles.">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>Ezüst krónikák · The Shards of Seraphim</title>
+  <title>Silver Chronicles · The Shards of Seraphim</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/palace.webp" as="image">
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#gallery">Ugrás a galériához</a>
+  <a class="skip-link" href="#gallery">Skip to the gallery</a>
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="Ezüst krónikák, vissza az elejére"><span class="brand-mark" aria-hidden="true">✦</span><span>EZÜST <strong>KRÓNIKÁK</strong></span></a>
-    <nav aria-label="Fő navigáció"><a href="#gallery">Az öt pálya</a><a href="#world">Merania világa</a></nav>
-    <a class="top-play" href="https://ragehu.github.io/silver-chronicles/" target="_blank" rel="noopener noreferrer">Játék indítása <span aria-hidden="true">↗</span></a>
+    <a class="brand" href="#top" aria-label="Silver Chronicles, back to the beginning"><span class="brand-mark" aria-hidden="true">✦</span><span>SILVER <strong>CHRONICLES</strong></span></a>
+    <nav aria-label="Main navigation"><a href="#gallery">The five chapters</a><a href="#world">The world of Merania</a></nav>
+    <a class="top-play" href="https://ragehu.github.io/silver-chronicles/" target="_blank" rel="noopener noreferrer">Play the game <span aria-hidden="true">↗</span></a>
   </header>
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
@@ -25,56 +25,56 @@
       <div class="hero-grain" aria-hidden="true"></div>
       <div class="hero-content wrap">
         <p class="eyebrow"><span class="line"></span> CHRONICLES OF MERANIA <span class="line"></span></p>
-        <h1 id="hero-title">Ezüst<br><em>krónikák</em></h1>
+        <h1 id="hero-title">Silver<br><em>Chronicles</em></h1>
         <p class="hero-subtitle">THE SHARDS OF SERAPHIM</p>
-        <p class="hero-intro">Egy megtört kard. Négy hős. Öt fejezet Merania sorsáért. Fedezd fel a játék helyszíneit, szereplőit és a Seraphim legendáját.</p>
-        <div class="hero-actions"><a class="button primary" href="#gallery">Fedezd fel a pályákat <span aria-hidden="true">↓</span></a><a class="button outline" href="https://ragehu.github.io/silver-chronicles/" target="_blank" rel="noopener noreferrer">Játék megnyitása <span aria-hidden="true">↗</span></a></div>
-        <div class="hero-index" aria-label="A játék áttekintése"><span><b>05</b> FEJEZET</span><span><b>04</b> JÁTSZHATÓ HŐS</span><span><b>01</b> KARD</span></div>
+        <p class="hero-intro">One shattered sword. Four heroes. Five chapters that will decide the fate of Merania. Explore the locations, characters and legend of Seraphim.</p>
+        <div class="hero-actions"><a class="button primary" href="#gallery">Explore the chapters <span aria-hidden="true">↓</span></a><a class="button outline" href="https://ragehu.github.io/silver-chronicles/" target="_blank" rel="noopener noreferrer">Play the game <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-index" aria-label="Game overview"><span><b>05</b> CHAPTERS</span><span><b>04</b> PLAYABLE HEROES</span><span><b>01</b> SWORD</span></div>
       </div>
       <img class="hero-sword" src="assets/seraphim.webp" alt="" aria-hidden="true" width="261" height="1072">
-      <a class="scroll-cue" href="#gallery" aria-label="Görgess a galériához"><span aria-hidden="true">↓</span> A TÖRTÉNET</a>
+      <a class="scroll-cue" href="#gallery" aria-label="Scroll to the gallery"><span aria-hidden="true">↓</span> THE STORY</a>
     </section>
 
     <section class="gallery-section wrap" id="gallery" aria-labelledby="gallery-title">
-      <div class="section-heading"><div><p class="eyebrow">01 / A KALAND</p><h2 id="gallery-title">Öt állomás.<br><em>Egyetlen sors.</em></h2></div><p>Válassz egy fejezetet, és járd be Merania különböző arcait. A képek közvetlenül a játékból származnak.</p></div>
-      <div class="gallery" aria-label="Az öt pálya interaktív galériája">
+      <div class="section-heading"><div><p class="eyebrow">01 / THE QUEST</p><h2 id="gallery-title">Five paths.<br><em>One destiny.</em></h2></div><p>Choose a chapter and discover the many faces of Merania. Every image comes directly from the game.</p></div>
+      <div class="gallery" aria-label="Interactive gallery of the five chapters">
         <div class="gallery-art">
-          <button class="zoom-button" id="zoom" type="button" aria-label="A pálya képének megnyitása nagy méretben"><span aria-hidden="true">↗</span><span>KÉP MEGNYITÁSA</span></button>
-          <img id="gallery-image" src="assets/ruins.webp" alt="A Forgotten Ruins pálya: romokhoz vezető út Merania vidékén" width="1920" height="1080">
-          <span class="art-label">KÉP A JÁTÉKBÓL · <span id="art-count">01 / 05</span></span>
+          <button class="zoom-button" id="zoom" type="button" aria-label="Open the chapter image at full size"><span aria-hidden="true">↗</span><span>VIEW IMAGE</span></button>
+          <img id="gallery-image" src="assets/ruins.webp" alt="The Forgotten Ruins: a road leading towards the ruins in the wilds of Merania" width="1920" height="1080">
+          <span class="art-label">IN-GAME IMAGE · <span id="art-count">01 / 05</span></span>
         </div>
         <div class="gallery-copy" aria-live="polite" aria-atomic="true">
-          <p class="chapter" id="chapter">I. FEJEZET <span>01 / 05</span></p>
+          <p class="chapter" id="chapter">CHAPTER I <span>01 / 05</span></p>
           <h3 id="level-title">The Forgotten<br>Ruins</h3>
-          <p class="role" id="level-role">ERIC · HARC ÉS PLATFORMJÁTÉK</p>
-          <p class="level-description" id="level-description">Eric az elfeledett romok közé indul, hogy megszerezze Seraphim első darabját. A küldetés harccal és ügyességi akadályokkal kezdődik.</p>
-          <div class="level-objective"><span>FELADAT</span><strong id="level-objective">Az első karddarab megtalálása</strong></div>
-          <div class="gallery-controls"><button id="prev" type="button" aria-label="Előző pálya">←</button><button id="next" type="button" aria-label="Következő pálya">→</button><span id="gallery-progress">01 <i></i> 05</span></div>
+          <p class="role" id="level-role">ERIC · COMBAT AND PLATFORMING</p>
+          <p class="level-description" id="level-description">Eric ventures into the forgotten ruins to recover the first shard of Seraphim. The quest begins with combat and perilous platforming.</p>
+          <div class="level-objective"><span>OBJECTIVE</span><strong id="level-objective">Find the first shard of the sword</strong></div>
+          <div class="gallery-controls"><button id="prev" type="button" aria-label="Previous chapter">←</button><button id="next" type="button" aria-label="Next chapter">→</button><span id="gallery-progress">01 <i></i> 05</span></div>
         </div>
       </div>
-      <div class="chapter-list" role="group" aria-label="Pálya kiválasztása">
-        <button class="chapter-tile active" type="button" data-level="0" aria-pressed="true"><span class="tile-num">01 / ERIC</span><img src="assets/ruins.webp" alt="" loading="lazy"><span class="tile-name">Az elfeledett romok</span></button>
-        <button class="chapter-tile" type="button" data-level="1" aria-pressed="false"><span class="tile-num">02 / CHRISTIAN</span><img src="assets/catacombs.webp" alt="" loading="lazy"><span class="tile-name">A suttogó katakombák</span></button>
-        <button class="chapter-tile" type="button" data-level="2" aria-pressed="false"><span class="tile-num">03 / LYS</span><img src="assets/forest.webp" alt="" loading="lazy"><span class="tile-name">Az elvarázsolt erdő</span></button>
-        <button class="chapter-tile" type="button" data-level="3" aria-pressed="false"><span class="tile-num">04 / BEN</span><img src="assets/forge.webp" alt="" loading="lazy"><span class="tile-name">A királyi kovácsműhely</span></button>
-        <button class="chapter-tile" type="button" data-level="4" aria-pressed="false"><span class="tile-num">05 / ERIC</span><img src="assets/last-king.webp" alt="" loading="lazy"><span class="tile-name">Az utolsó király</span></button>
+      <div class="chapter-list" role="group" aria-label="Choose a chapter">
+        <button class="chapter-tile active" type="button" data-level="0" aria-pressed="true"><span class="tile-num">01 / ERIC</span><img src="assets/ruins.webp" alt="" loading="lazy"><span class="tile-name">The Forgotten Ruins</span></button>
+        <button class="chapter-tile" type="button" data-level="1" aria-pressed="false"><span class="tile-num">02 / CHRISTIAN</span><img src="assets/catacombs.webp" alt="" loading="lazy"><span class="tile-name">The Whispering Catacombs</span></button>
+        <button class="chapter-tile" type="button" data-level="2" aria-pressed="false"><span class="tile-num">03 / LYS</span><img src="assets/forest.webp" alt="" loading="lazy"><span class="tile-name">The Enchanted Forest</span></button>
+        <button class="chapter-tile" type="button" data-level="3" aria-pressed="false"><span class="tile-num">04 / BEN</span><img src="assets/forge.webp" alt="" loading="lazy"><span class="tile-name">The Royal Forge</span></button>
+        <button class="chapter-tile" type="button" data-level="4" aria-pressed="false"><span class="tile-num">05 / ERIC</span><img src="assets/last-king.webp" alt="" loading="lazy"><span class="tile-name">The Last King</span></button>
       </div>
-      <p class="gallery-hint">Válassz egy képet, vagy léptess a nyilakkal. A nagyításhoz nyisd meg a pályaképet.</p>
+      <p class="gallery-hint">Choose an image or use the arrows to move between chapters. Open a scene to view it at full size.</p>
     </section>
 
     <section class="world-section" id="world" aria-labelledby="world-title"><div class="wrap">
-      <div class="world-intro"><div><p class="eyebrow">02 / MERANIA VILÁGA</p><h2 id="world-title">A legenda<br><em>szereplői.</em></h2></div><p>Seraphim, a Fény Kardja három darabra tört. Isabella királynő hősei felkutatják a szilánkokat, hogy szembenézhessenek Edward királlyal. A romoktól a sötét folyosókon és az erdőn át a királyi műhelyig minden lépés a végső összecsapáshoz vezet.</p></div>
+      <div class="world-intro"><div><p class="eyebrow">02 / THE WORLD OF MERANIA</p><h2 id="world-title">Figures of<br><em>the legend.</em></h2></div><p>Seraphim, the Sword of Light, was shattered into three pieces. Queen Isabella's heroes must recover the shards and face King Edward. From ancient ruins through dark corridors and enchanted woods to the royal forge, every step leads towards the final battle.</p></div>
       <div class="cast-grid">
-        <article class="cast-card"><div class="cast-art"><img src="assets/eric.webp" alt="Eric páncélban, karddal" loading="lazy"></div><div class="cast-text"><span>01 / A LOVAG</span><h3>Eric</h3><p>Az első karddarab nyomába ered, majd Seraphimmal kiáll Edward ellen.</p></div></article>
-        <article class="cast-card"><div class="cast-art"><img src="assets/christian.webp" alt="Christian, a lopakodó hős" loading="lazy"></div><div class="cast-text"><span>02 / AZ ÁRNYAK KÖZT</span><h3>Christian</h3><p>A katakombák őrei és fénycsapdái között keresi a következő szilánkot.</p></div></article>
-        <article class="cast-card"><div class="cast-art"><img src="assets/lys.webp" alt="Lys az erdei ösvényeken" loading="lazy"></div><div class="cast-text"><span>03 / AZ ERDŐ HANGJA</span><h3>Lys</h3><p>Zene és emlékezet segítségével talál utat az elvarázsolt erdőben.</p></div></article>
-        <article class="cast-card"><div class="cast-art"><img src="assets/ben.webp" alt="Ben, a kovács" loading="lazy"></div><div class="cast-text"><span>04 / A KOVÁCS</span><h3>Ben</h3><p>Felhevíti, összeilleszti, kalapálja és edzi a kard három darabját.</p></div></article>
+        <article class="cast-card"><div class="cast-art"><img src="assets/eric.webp" alt="Eric in armour, carrying his sword" loading="lazy"></div><div class="cast-text"><span>01 / THE KNIGHT</span><h3>Eric</h3><p>He sets out to find the first shard, then faces Edward with Seraphim in hand.</p></div></article>
+        <article class="cast-card"><div class="cast-art"><img src="assets/christian.webp" alt="Christian, the stealthy hero" loading="lazy"></div><div class="cast-text"><span>02 / AMONG THE SHADOWS</span><h3>Christian</h3><p>He searches for the next shard among the guards and light traps of the catacombs.</p></div></article>
+        <article class="cast-card"><div class="cast-art"><img src="assets/lys.webp" alt="Lys on the forest paths" loading="lazy"></div><div class="cast-text"><span>03 / VOICE OF THE FOREST</span><h3>Lys</h3><p>Music and memory guide her through the winding paths of the enchanted forest.</p></div></article>
+        <article class="cast-card"><div class="cast-art"><img src="assets/ben.webp" alt="Ben, the blacksmith" loading="lazy"></div><div class="cast-text"><span>04 / THE BLACKSMITH</span><h3>Ben</h3><p>He heats, aligns, hammers and tempers the three shards of the legendary sword.</p></div></article>
       </div>
-      <div class="world-finale"><div><span>MERANIA KIRÁLYNŐJE</span><h3>Isabella</h3><p>Az ő felhívása indítja útnak a hősöket: Seraphim lehet a királyság utolsó reménye.</p></div><img src="assets/isabella.webp" alt="Isabella királynő portréja" loading="lazy"><div class="finale-separator" aria-hidden="true">✦</div><img src="assets/edward.webp" alt="Edward király páncélban" loading="lazy"><div><span>AZ UTOLSÓ KIRÁLY</span><h3>Edward</h3><p>A végső ellenfél Advorton kapuin túl várja Ericet és az újrakovácsolt kardot.</p></div></div>
+      <div class="world-finale"><div><span>QUEEN OF MERANIA</span><h3>Isabella</h3><p>Her call sends the heroes on their quest: Seraphim may be the kingdom's last hope.</p></div><img src="assets/isabella.webp" alt="Portrait of Queen Isabella" loading="lazy"><div class="finale-separator" aria-hidden="true">✦</div><img src="assets/edward.webp" alt="King Edward in armour" loading="lazy"><div><span>THE LAST KING</span><h3>Edward</h3><p>The final adversary awaits Eric and the reforged sword beyond the gates of Advorton.</p></div></div>
     </div></section>
   </main>
-  <footer class="footer wrap"><div><span class="footer-mark">✦ EZÜST KRÓNIKÁK</span><p>A játék világa · The Shards of Seraphim</p></div><div><p>Játék: Nita, rage &amp; Symythia · 2026</p><a href="https://github.com/ragehu/silver-chronicles" target="_blank" rel="noopener noreferrer">Forrás a GitHubon ↗</a></div><a class="back-to-top" href="#top">Vissza az elejére ↑</a></footer>
+  <footer class="footer wrap"><div><span class="footer-mark">✦ SILVER CHRONICLES</span><p>The world of the game · The Shards of Seraphim</p></div><div><p>Game by Nita, rage &amp; Symythia · 2026</p><a href="https://github.com/ragehu/silver-chronicles" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a></div><a class="back-to-top" href="#top">Back to the beginning ↑</a></footer>
 
-  <dialog id="lightbox" aria-label="Pályakép nagyítva"><div class="lightbox-head"><span id="lightbox-title">The Forgotten Ruins</span><button id="lightbox-close" type="button" aria-label="Nagyított kép bezárása">✕</button></div><img id="lightbox-image" src="assets/ruins.webp" alt=""><div class="lightbox-foot"><button id="lightbox-prev" type="button">← Előző</button><span id="lightbox-count">01 / 05</span><button id="lightbox-next" type="button">Következő →</button></div></dialog>
+  <dialog id="lightbox" aria-label="Chapter image at full size"><div class="lightbox-head"><span id="lightbox-title">The Forgotten Ruins</span><button id="lightbox-close" type="button" aria-label="Close full-size image">✕</button></div><img id="lightbox-image" src="assets/ruins.webp" alt=""><div class="lightbox-foot"><button id="lightbox-prev" type="button">← Previous</button><span id="lightbox-count">01 / 05</span><button id="lightbox-next" type="button">Next →</button></div></dialog>
 </body>
 </html>
